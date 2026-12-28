@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIP Guardian Pro | Premium Security Dashboard</title>
+
+<style>
+:root {
+    --bg: #050816;
+    --card: rgba(15,23,42,.72);
+    --border: rgba(148,163,184,.2);
+    --blue: #38bdf8;
+    --purple: #a78bfa;
+    --green: #22c55e;
+    --red: #ef4444;
+    --text: #e5edf9;
+    --muted: #94a3b8;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(ellipse at 15% 15%,
+            rgba(0,183,255,.17), transparent 38%),
+        radial-gradient(ellipse at 85% 25%,
+            rgba(139,92,246,.2), transparent 42%),
+        radial-gradient(ellipse at 50% 85%,
+            rgba(0,255,170,.09), transparent 40%),
+        var(--bg);
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .28;
+    pointer-events: none;
+    z-index: -1;
+}
+
+body::before {
+    background: #2563eb;
+    top: -150px;
+    left: -150px;
+    animation: auroraOne 12s ease-in-out infinite alternate;
+}
+
+body::after {
+    background: #9333ea;
+    bottom: -150px;
+    right: -150px;
+    animation: auroraTwo 15s ease-in-out infinite alternate;
+}
+
+@keyframes auroraOne {
+    to { transform: translate(160px,120px); }
+}
+
+@keyframes auroraTwo {
+    to { transform: translate(-150px,-110px); }
+}
+
+header {
+    padding: 20px 5%;
+    background: rgba(10,17,35,.78);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(56,189,248,.25);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    background: linear-gradient(90deg,#38bdf8,#818cf8,#c084fc);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.badge {
+    background: #123d2a;
+    color: #86efac;
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+}
+
+.security-indicator {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #86efac;
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+.security-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 15px var(--green);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        opacity: .5;
+        transform: scale(1.4);
+    }
+}
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 25px;
+}
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg,
+        rgba(30,64,175,.45),
+        rgba(76,29,149,.35),
+        rgba(8,145,178,.2));
+    border: 1px solid rgba(129,140,248,.35);
+    backdrop-filter: blur(18px);
+    border-radius: 22px;
+    padding: 32px;
+    margin-bottom: 25px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.3);
+}
+
+.hero h1 {
+    font-size: clamp(25px,4vw,40px);
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #cbd5e1;
+    line-height: 1.7;
+}
+
+.live-clock {
+    margin-top: 22px;
+    padding: 18px;
+    max-width: 290px;
+    background: rgba(0,0,0,.25);
+    border: 1px solid rgba(56,189,248,.25);
+    border-radius: 14px;
+}
+
+.live-clock span {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.live-clock h2 {
+    color: var(--blue);
+    font-size: 29px;
+    margin-top: 10px;
+    letter-spacing: 2px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat,
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(18px);
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.25);
+    transition: transform .3s,box-shadow .3s,border-color .3s;
+}
+
+.stat:hover,
+.card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(56,189,248,.5);
+    box-shadow: 0 20px 50px rgba(0,0,0,.35);
+}
+
+.stat {
+    padding: 20px;
+}
+
+.stat p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.stat h3 {
+    font-size: 20px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 20px;
+}
+
+.card {
+    padding: 22px;
+    min-width: 0;
+}
+
+.card h2 {
+    margin-bottom: 18px;
+    font-size: 21px;
+}
+
+.full {
+    grid-column: 1/-1;
+}
+
+.camera-box {
+    position: relative;
+    background: #000;
+    border: 1px solid rgba(56,189,248,.4);
+    box-shadow: 0 0 25px rgba(14,165,233,.12);
+    border-radius: 12px;
+    overflow: hidden;
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+}
+
+.camera-box video {
+    width: 100%;
+    max-height: 350px;
+    display: block;
+}
+
+.camera-label {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #dc2626;
+    color: white;
+    padding: 7px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    z-index: 1;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+button {
+    padding: 12px 15px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 13px;
+    transition: transform .2s,filter .2s,box-shadow .2s;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+    box-shadow: 0 8px 22px rgba(56,189,248,.2);
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.primary { background: #0284c7; color: white; }
+.success { background: #16a34a; color: white; }
+.danger { background: #dc2626; color: white; }
+.secondary { background: #334155; color: white; }
+.warning { background: #f59e0b; color: #111827; }
+
+.info {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+.location-box {
+    background: rgba(5,10,25,.7);
+    padding: 18px;
+    border-radius: 12px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+.sos {
+    width: 100%;
+    padding: 22px;
+    font-size: 22px;
+    margin-top: 15px;
+    background: linear-gradient(135deg,#dc2626,#991b1b);
+    box-shadow: 0 8px 25px rgba(239,68,68,.3);
+}
+
+.alert-active {
+    animation: alertFlash 1s infinite;
+}
+
+@keyframes alertFlash {
+    50% {
+        box-shadow: 0 0 35px rgba(239,68,68,.8);
+        border-color: var(--red);
+    }
+}
+
+.recording-item {
+    background: rgba(8,15,30,.75);
+    border: 1px solid rgba(56,189,248,.2);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 12px;
+}
+
+.recording-item p {
+    color: var(--muted);
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.recording-item audio,
+.recording-item video {
+    width: 100%;
+    max-height: 250px;
+    margin-bottom: 10px;
+}
+
+.recording-item a {
+    display: inline-block;
+    padding: 10px 15px;
+    background: #0284c7;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    margin-top: 30px;
+}
+
+@media(max-width:900px) {
+    .stats { grid-template-columns: repeat(2,1fr); }
+    .grid { grid-template-columns: 1fr; }
+}
+
+@media(max-width:500px) {
+    .container { padding: 12px; }
+    .stat { padding: 13px; }
+    .stat h3 { font-size: 15px; }
+    .card { padding: 15px; }
+    .hero { padding: 22px; }
+    .logo { font-size: 21px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🛡️ VIP GUARDIAN PRO</div>
+
+    <div class="header-right">
+        <div class="security-indicator">
+            <span class="security-dot"></span>
+            SECURITY DASHBOARD
+        </div>
+
+        <div class="badge" id="systemBadge">● SYSTEM READY</div>
+    </div>
+</header>
+
+<main class="container">
+
+<section class="hero">
+    <h1>Premium Security & Monitoring Dashboard</h1>
+    <p>
+        Live Camera • Video + Audio Recording • GPS Tracking •
+        Emergency Alerts • Recording History
+    </p>
+
+    <div class="live-clock">
+        <span>🕒 LIVE SYSTEM TIME</span>
+        <h2 id="digitalClock">--:--:--</h2>
+    </div>
+</section>
+
+<section class="stats">
+    <div class="stat">
+        <p>CAMERA STATUS</p>
+        <h3 id="cameraStatus">OFFLINE</h3>
+    </div>
+
+    <div class="stat">
+        <p>RECORDING STATUS</p>
+        <h3 id="recordStatus">STOPPED</h3>
+    </div>
+
+    <div class="stat">
+        <p>GPS STATUS</p>
+        <h3 id="gpsStatus">INACTIVE</h3>
+    </div>
+
+    <div class="stat">
+        <p>EMERGENCY MODE</p>
+        <h3 id="alertStatus">SAFE</h3>
+    </div>
+</section>
+
+<section class="grid">
+
+<!-- CAMERA -->
+<div class="card">
+    <h2>🎥 Live Camera Monitoring</h2>
+
+    <div class="camera-box">
+        <span class="camera-label" id="cameraLabel">CAMERA OFF</span>
+        <video id="liveVideo" autoplay muted playsinline></video>
+    </div>
+
+    <div class="controls">
+        <button class="primary" id="startCameraBtn" onclick="startCamera()">
+            Start Camera
+        </button>
+
+        <button class="success" id="startVideoBtn"
+            onclick="startVideoRecording()" disabled>
+            🔴 Record Video + Audio
+        </button>
+
+        <button class="danger" id="stopVideoBtn"
+            onclick="stopVideoRecording()" disabled>
+            Stop Recording
+        </button>
+
+        <button class="secondary" onclick="stopCamera()">
+            Stop Camera
+        </button>
+    </div>
+
+    <p class="info">
+        Video recording includes microphone audio when permission is granted.
+    </p>
+</div>
+
+<!-- GPS -->
+<div class="card">
+    <h2>📍 Live GPS Location</h2>
+
+    <div class="location-box">
+        <p>Latitude: <strong id="latitude">Not available</strong></p>
+        <p>Longitude: <strong id="longitude">Not available</strong></p>
+        <p>Accuracy: <strong id="accuracy">Not available</strong></p>
+        <p>Last Update: <strong id="locationTime">Not available</strong></p>
+    </div>
+
+    <div class="controls">
+        <button class="primary" onclick="startLocation()">Start Live GPS</button>
+        <button class="secondary" onclick="stopLocation()">Stop GPS</button>
+        <button class="success" onclick="openGoogleMaps()">Open Google Maps</button>
+    </div>
+
+    <p class="info" id="locationMessage">
+        Enable location permission to access GPS coordinates.
+    </p>
+</div>
+
+<!-- AUDIO -->
+<div class="card">
+    <h2>🎙️ Audio Recording</h2>
+
+    <p class="info">
+        Record microphone audio and download it to your device.
+    </p>
+
+    <div class="controls">
+        <button class="success" id="startAudioBtn"
+            onclick="startAudioRecording()">
+            Start Audio Recording
+        </button>
+
+        <button class="danger" id="stopAudioBtn"
+            onclick="stopAudioRecording()" disabled>
+            Stop Audio Recording
+        </button>
+    </div>
+
+    <p class="info" id="audioMessage">Audio recorder ready.</p>
+</div>
+
+<!-- SOS -->
+<div class="card" id="sosCard">
+    <h2>🚨 Emergency Alert Mode</h2>
+
+    <p class="info">
+        Activate an emergency alarm and share your GPS location.
+    </p>
+
+    <button class="danger sos" id="sosBtn" onclick="toggleSOS()">
+        🚨 ACTIVATE SOS
+    </button>
+
+    <div class="controls">
+        <button class="warning" onclick="shareLocation()">
+            Share Emergency Location
+        </button>
+    </div>
+
+    <p class="info" id="sosMessage">
+        Emergency mode is currently inactive.
+    </p>
+</div>
+
+<!-- HISTORY -->
+<div class="card full">
+    <h2>📂 Recording History</h2>
+
+    <p class="info">
+        Recordings appear after stopping. Download them before refreshing
+        or closing the page.
+    </p>
+
+    <div id="recordingsList" style="margin-top:20px;">
+        <p class="info">No recordings available.</p>
+    </div>
+</div>
+
+</section>
+</main>
+
+<footer>
+    VIP Guardian Pro © 2026 | Premium Frontend Security Dashboard
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let cameraStream = null;
+let videoRecorder = null;
+let audioRecorder = null;
+let audioStream = null;
+
+let videoChunks = [];
+let audioChunks = [];
+
+let locationWatchId = null;
+let currentLocation = null;
+
+let sosActive = false;
+let alarmContext = null;
+let alarmInterval = null;
+
+let videoRecording = false;
+let audioRecording = false;
+
+const recordings = [];
+
+// LIVE CLOCK
+function updateDigitalClock() {
+    $("digitalClock").textContent =
+        new Date().toLocaleTimeString("en-IN", {
+            hour12: false
+        });
+}
+
+updateDigitalClock();
+setInterval(updateDigitalClock, 1000);
+
+function showMessage(message) {
+    $("systemBadge").textContent = message;
+}
+
+// CAMERA
+async function startCamera() {
+    if (cameraStream) return;
+
+    try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: "environment" },
+            audio: true
+        });
+
+        $("liveVideo").srcObject = cameraStream;
+        $("cameraStatus").textContent = "ONLINE";
+        $("cameraLabel").textContent = "● LIVE CAMERA";
+        $("startVideoBtn").disabled = false;
+        $("startCameraBtn").disabled = true;
+
+        showMessage("● CAMERA ACTIVE");
+
+    } catch (error) {
+        alert("Camera/Microphone Error: " + error.message);
+    }
+}
+
+function stopCamera() {
+    if (videoRecording) stopVideoRecording();
+
+    if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+        cameraStream = null;
+    }
+
+    $("liveVideo").srcObject = null;
+    $("cameraStatus").textContent = "OFFLINE";
+    $("cameraLabel").textContent = "CAMERA OFF";
+    $("startVideoBtn").disabled = true;
+    $("startCameraBtn").disabled = false;
+
+    showMessage("● SYSTEM READY");
+}
+
+// VIDEO RECORDING
+function startVideoRecording() {
+    if (!cameraStream || videoRecording) return;
+
+    try {
+        videoChunks = [];
+        videoRecorder = new MediaRecorder(cameraStream);
+
+        videoRecorder.ondataavailable = event => {
+            if (event.data.size > 0) videoChunks.push(event.data);
+        };
+
+        videoRecorder.onstop = () => {
+            const blob = new Blob(videoChunks, {
+                type: videoRecorder.mimeType || "video/webm"
+            });
+
+            saveRecording(blob, "video");
+            videoChunks = [];
+        };
+
+        videoRecorder.start(1000);
+        videoRecording = true;
+
+        $("recordStatus").textContent = "RECORDING";
+        $("startVideoBtn").disabled = true;
+        $("stopVideoBtn").disabled = false;
+
+        showMessage("🔴 VIDEO RECORDING");
+
+    } catch (error) {
+        alert("Video recording error: " + error.message);
+    }
+}
+
+function stopVideoRecording() {
+    if (!videoRecorder || videoRecorder.state === "inactive") return;
+
+    videoRecorder.stop();
+    videoRecording = false;
+
+    $("recordStatus").textContent = "STOPPED";
+    $("startVideoBtn").disabled = !cameraStream;
+    $("stopVideoBtn").disabled = true;
+
+    showMessage("● RECORDING STOPPED");
+}
+
+// AUDIO RECORDING
+async function startAudioRecording() {
+    if (audioRecording) return;
+
+    try {
+        audioStream = await navigator.mediaDevices.getUserMedia({
+            audio: true
+        });
+
+        audioChunks = [];
+        audioRecorder = new MediaRecorder(audioStream);
+
+        audioRecorder.ondataavailable = event => {
+            if (event.data.size > 0) audioChunks.push(event.data);
+        };
+
+        audioRecorder.onstop = () => {
+            const blob = new Blob(audioChunks, {
+                type: audioRecorder.mimeType || "audio/webm"
+            });
+
+            saveRecording(blob, "audio");
+
+            audioStream.getTracks().forEach(track => track.stop());
+            audioStream = null;
+            audioChunks = [];
+        };
+
+        audioRecorder.start(1000);
+        audioRecording = true;
+
+        $("startAudioBtn").disabled = true;
+        $("stopAudioBtn").disabled = false;
+        $("audioMessage").textContent = "🔴 Audio recording in progress...";
+
+    } catch (error) {
+        $("audioMessage").textContent = "Error: " + error.message;
+    }
+}
+
+function stopAudioRecording() {
+    if (!audioRecorder || audioRecorder.state === "inactive") return;
+
+    audioRecorder.stop();
+    audioRecording = false;
+
+    $("startAudioBtn").disabled = false;
+    $("stopAudioBtn").disabled = true;
+    $("audioMessage").textContent = "Audio recording stopped.";
+}
+
+// RECORDING HISTORY
+function saveRecording(blob, type) {
+    if (!blob.size) return;
+
+    const url = URL.createObjectURL(blob);
+    const date = new Date();
+    const mime = blob.type.toLowerCase();
+
+    const extension = mime.includes("mp4") ? "mp4" :
+                      mime.includes("ogg") ? "ogg" : "webm";
+
+    const filename =
+        `VIP_Guardian_${type}_${date.getTime()}.${extension}`;
+
+    recordings.unshift({
+        url,
+        filename,
+        type,
+        date: date.toLocaleString()
+    });
+
+    renderRecordings();
+}
+
+function renderRecordings() {
+    const list = $("recordingsList");
+    list.innerHTML = "";
+
+    recordings.forEach(record => {
+        const item = document.createElement("div");
+        item.className = "recording-item";
+
+        const title = document.createElement("p");
+        title.textContent =
+            `${record.type.toUpperCase()} | ${record.date}`;
+
+        const media = document.createElement(record.type);
+        media.controls = true;
+        media.src = record.url;
+
+        const download = document.createElement("a");
+        download.href = record.url;
+        download.download = record.filename;
+        download.textContent = "⬇ Download Recording";
+
+        item.append(title, media, download);
+        list.appendChild(item);
+    });
+
+    if (!recordings.length) {
+        list.innerHTML = '<p class="info">No recordings available.</p>';
+    }
+}
+
+// GPS
+function startLocation() {
+    if (!navigator.geolocation) {
+        $("locationMessage").textContent = "GPS not supported.";
+        return;
+    }
+
+    if (locationWatchId !== null) return;
+
+    $("gpsStatus").textContent = "CONNECTING";
+
+    locationWatchId = navigator.geolocation.watchPosition(
+        position => {
+            const { latitude, longitude, accuracy } = position.coords;
+
+            currentLocation = { latitude, longitude };
+
+            $("latitude").textContent = latitude.toFixed(6);
+            $("longitude").textContent = longitude.toFixed(6);
+            $("accuracy").textContent = Math.round(accuracy) + " meters";
+            $("locationTime").textContent = new Date().toLocaleTimeString();
+
+            $("gpsStatus").textContent = "ACTIVE";
+            $("locationMessage").textContent = "Live location updated.";
+        },
+        error => {
+            $("gpsStatus").textContent = "ERROR";
+            $("locationMessage").textContent = error.message;
+
+            if (locationWatchId !== null) {
+                navigator.geolocation.clearWatch(locationWatchId);
+                locationWatchId = null;
+            }
+        },
+        {
+            enableHighAccuracy: true,
+            maximumAge: 0,
+            timeout: 15000
+        }
+    );
+}
+
+function stopLocation() {
+    if (locationWatchId !== null) {
+        navigator.geolocation.clearWatch(locationWatchId);
+        locationWatchId = null;
+    }
+
+    $("gpsStatus").textContent = "INACTIVE";
+    $("locationMessage").textContent = "GPS tracking stopped.";
+}
+
+function getMapsLink() {
+    if (!currentLocation) return null;
+
+    return `https://www.google.com/maps?q=${currentLocation.latitude},${currentLocation.longitude}`;
+}
+
+function openGoogleMaps() {
+    const link = getMapsLink();
+
+    if (!link) {
+        alert("Start GPS first.");
+        return;
+    }
+
+    window.open(link, "_blank", "noopener,noreferrer");
+}
+
+async function shareLocation() {
+    const link = getMapsLink();
+
+    if (!link) {
+        alert("Enable GPS first.");
+        return;
+    }
+
+    const message = "Emergency! My location: " + link;
+
+    try {
+        if (navigator.share) {
+            await navigator.share({
+                title: "Emergency Location",
+                text: message
+            });
+        } else if (navigator.clipboard) {
+            await navigator.clipboard.writeText(message);
+            alert("Location copied. Share it with your contact.");
+        } else {
+            prompt("Copy your location:", message);
+        }
+    } catch (error) {
+        if (error.name !== "AbortError") {
+            alert("Sharing error: " + error.message);
+        }
+    }
+}
+
+// SOS ALARM
+function playAlarm() {
+    if (!alarmContext) return;
+
+    const oscillator = alarmContext.createOscillator();
+    const gain = alarmContext.createGain();
+
+    oscillator.type = "square";
+    oscillator.frequency.value = 880;
+    gain.gain.value = .08;
+
+    oscillator.connect(gain);
+    gain.connect(alarmContext.destination);
+
+    oscillator.start();
+    oscillator.stop(alarmContext.currentTime + .25);
+}
+
+function toggleSOS() {
+    sosActive = !sosActive;
+
+    if (sosActive) {
+        $("alertStatus").textContent = "SOS ACTIVE";
+        $("sosCard").classList.add("alert-active");
+        $("sosBtn").textContent = "STOP SOS ALARM";
+        $("sosMessage").textContent =
+            "Emergency alert active. Share location manually.";
+
+        try {
+            alarmContext = new (
+                window.AudioContext || window.webkitAudioContext
+            )();
+
+            playAlarm();
+            alarmInterval = setInterval(playAlarm, 900);
+
+        } catch (error) {
+            $("sosMessage").textContent =
+                "Visual alert active. Audio unavailable.";
+        }
+
+    } else {
+        $("alertStatus").textContent = "SAFE";
+        $("sosCard").classList.remove("alert-active");
+        $("sosBtn").textContent = "🚨 ACTIVATE SOS";
+        $("sosMessage").textContent = "Emergency mode inactive.";
+
+        clearInterval(alarmInterval);
+        alarmInterval = null;
+
+        if (alarmContext) {
+            alarmContext.close();
+            alarmContext = null;
+        }
+    }
+}
+
+// CLEANUP
+window.addEventListener("pagehide", () => {
+    if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+    }
+
+    if (audioStream) {
+        audioStream.getTracks().forEach(track => track.stop());
+    }
+
+    if (locationWatchId !== null) {
+        navigator.geolocation.clearWatch(locationWatchId);
+    }
+
+    clearInterval(alarmInterval);
+    recordings.forEach(record => URL.revokeObjectURL(record.url));
+});
+</script>
+
+</body>
+</html>
